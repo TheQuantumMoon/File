@@ -1,47 +1,31 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
-import { SignalRProvider } from "./contexts/SignalRContext";
-import "./i18n";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import SupervisorPage from "./pages/SupervisorPage.tsx";
-import HomePlayerPage from "./pages/HomePlayerPage.tsx";
-import WaitingRoomPage from "./pages/WaitingRoomPage.tsx";
-import CharacterDiscoveryPage from "./pages/CharacterDiscoveryPage.tsx";
-import PlayerGameLayout from "./layouts/PlayerGameLayout.tsx";
-import SupervisorGuardedLayout from "./layouts/SupervisorGuardedLayout.tsx";
-import GamePage from "./pages/GamePage.tsx";
-import StudentPhasePage from "./pages/StudentPhasePage.tsx";
-import EventPage from "./pages/EventPage.tsx";
-import SupervisorDashboardPage from "./pages/SupervisorDashboardPage.tsx";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+import { AuthProvider } from 'react-oidc-context';
+import type { UserManagerSettings } from 'oidc-client-ts';
 
-const browserRouter = createBrowserRouter([
-  { path: "/", element: <App /> },
-  { path: "/home", element: <HomePlayerPage /> },
-  {
-    element: <SupervisorGuardedLayout />,
-    children: [
-      { path: "/supervisor", element: <SupervisorPage /> },
-      { path: "/supervisor/dashboard", element: <SupervisorDashboardPage /> },
-    ],
-  },
-  { path: "/waitingroom/:roomCode", element: <WaitingRoomPage /> },
-  {
-    element: <PlayerGameLayout />,
-    children: [
-      { path: "/character-discovery", element: <CharacterDiscoveryPage /> },
-      { path: "/student-phase", element: <StudentPhasePage /> },
-      { path: "/game", element: <GamePage /> },
-      { path: "/eventCard", element: <EventPage /> },
-    ],
-  },
-]);
+
+const settings: UserManagerSettings = {
+  authority: "https://localhost:5001",
+  client_id: "webapp-client",
+  client_secret: "webapp-secret",
+  redirect_uri: "http://localhost:5173/",
+  post_logout_redirect_uri:"http://localhost:5173/",
+  response_type: "code",
+  scope: "openid profile roles HWT.Scope.API",
+  monitorSession: true,
+  loadUserInfo: true,
+};
+
+const onSigninCallback = (): void => {
+  window.history.replaceState({}, document.title, window.location.pathname);
+};
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <SignalRProvider>
-      <RouterProvider router={browserRouter} />
-    </SignalRProvider>
-  </StrictMode>,
+    <AuthProvider {...settings} onSigninCallback={onSigninCallback}>
+      <App />
+    </AuthProvider>
+  </StrictMode>
 );

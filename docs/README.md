@@ -1,43 +1,13 @@
-# Run locally
+# Projectdocumentatie (Docs as Code)
 
-You need **Node 22**, **.NET 10**, and **PostgreSQL on port 9999**.
+Welkom in de `/docs` map van Greenfield Project PW2-03. In deze map beheren we al onze projectdocumentatie als code, wat zorgt voor een vlotte integratie met onze versiebeheer-flow en ontwikkelingscycli voor de vakken Cloud en Web 3.
 
-Do not use `docker compose` for local play.
+## Inhoud van deze map
+- **Architectuurmodellen**: Schema's en Mermaid-diagrammen van onze applicatie-architectuur en Azure-infrastructuur.
+- **Schetsen & UI/UX**: Mockups en wireframes voor de frontend.
+- **Projectassumpties**: Vastgelegde afspraken, technische keuzes, user stories en scope-afbakeningen.
 
-## Database
-
-User / database / password: `liveyourlife`
-
-```bash
-psql -p 9999 -d liveyourlife -f database/init.sql
-```
-
-## Backend
-
-```bash
-cp backend/LYL.Api/appsettings.Development.json.example \
-   backend/LYL.Api/appsettings.Development.json
-
-dotnet run --project backend/LYL.Api/LYL.Api.csproj --launch-profile http
-```
-
-API: http://localhost:5209
-
-## Frontend
-
-Create `frontend/.env`:
-
-```
-VITE_API_BASE_URL=http://localhost:5209
-```
-
-```bash
-cd frontend
-yarn install
-# or: npm install --legacy-peer-deps
-npm run dev
-```
-
-UI: http://localhost:5173/home
-
-Start the API before the UI. If SignalR fails, refresh the page.
+## Werkafspraken
+- Alle documentatie wordt geschreven in Markdown (`.md`).
+- Gebruik [Mermaid.js](https://mermaid.js.org/) voor het uittekenen van flows en diagrammen direct in de code.
+- Zorg dat de documentatie (zoals de architectuur en assumpties) steeds wordt geüpdatet bij het indienen van een nieuwe Pull Request.

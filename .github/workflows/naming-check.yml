@@ -1,0 +1,29 @@
+name: Naming Convention Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  validate-naming:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR Title Format
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ ! "$PR_TITLE" =~ ^\[(FEAT|FIX|DOC|REF|CHORE)\]\ .+\ \(#[0-9]+\)$ ]]; then
+            echo "❌ Ongeldige PR-titel: '$PR_TITLE'"
+            echo "✅ Verwacht formaat: [FEAT|FIX|DOC|REF|CHORE] Korte omschrijving (#123)"
+            exit 1
+          fi
+
+      - name: Check Branch Name Format
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$HEAD_REF" =~ ^(dev|(feat|fix|doc|ref|chore)/[0-9]+-[a-z0-9-]+)$ ]]; then
+            echo "❌ Ongeldige branchnaam: '$HEAD_REF'"
+            echo "✅ Verwacht formaat: feat|fix|doc|ref|chore/123-korte-slug (of dev)"
+            exit 1
+          fi

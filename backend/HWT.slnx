@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="HWT.Api/HWT.Api.csproj" />
+  <Project Path="HWT.Domain/HWT.Domain.csproj" Id="d47061ed-9bde-4f12-a447-dba55c2b7578" />
+  <Project Path="HWT.EntityFramework/HWT.EntityFramework.csproj" />
+  <Project Path="HWT.Services/HWT.Services.csproj" />
+  <Project Path="HWT.IdentityServer/HWT.IdentityServer.csproj" />
+  <Project Path="HWT.Storage/HWT.Storage.csproj" Id="e95aecec-6f14-4530-b356-3339cf444eba" />
+  <Project Path="HWT.Tests/HWT.Tests.csproj" Id="311fab9b-a5a7-40b6-b638-ad997dd7dc95" />
+</Solution>
